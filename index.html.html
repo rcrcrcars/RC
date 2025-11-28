@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RC Drift Car – Xbox / PlayStation Controller Conversion</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --accent: #0969da;
+      --accent-strong: #218bff;
+      --text: #24292f;
+      --muted: #57606a;
+      --border-subtle: #d0d7de;
+      --border-strong: #8c959f;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-soft: 0 8px 24px rgba(140,149,159,0.3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 10px 40px;
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 880px) {
+      body { padding: 32px 20px 60px; }
+      .hero {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+    .hero-main {
+      flex: 3;
+      padding: 18px 18px 20px;
+      background: linear-gradient(145deg, #ffffff, #f6fbff);
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(circle at 0 0, rgba(9,105,218,0.08), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(46,160,67,0.06), transparent 55%);
+      opacity: 1;
+      z-index: -1;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4.6vw, 2.5rem);
+      margin: 10px 0 6px;
+      letter-spacing: -0.02em;
+      color: #1f2328;
+    }
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 46rem;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #f6f8fa;
+      color: var(--muted);
+    }
+    .pill-callout {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: #dff1ff;
+      border: 1px solid #9ecbff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1f2328;
+    }
+    .pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-strong);
+      flex-shrink: 0;
+    }
+    .hero-gallery {
+      margin-top: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+    }
+    .hero-side {
+      flex: 2;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-side h2 {
+      font-size: 0.98rem;
+      margin: 0 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #1f2328;
+    }
+    .hero-side h2 span {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+    .hero-side ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+    }
+    .hero-side li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .hero-side li strong {
+      color: #1f2328;
+    }
+    .hero-side .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-radius: 10px;
+      border: 1px solid #afb8c1;
+      padding: 8px 9px;
+      background: #f6f8fa;
+    }
+
+    section {
+      margin-top: 18px;
+      padding: 14px 14px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 0 rgba(208,215,222,0.6);
+    }
+    section h2 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      color: #1f2328;
+    }
+    section p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .card {
+      padding: 10px 11px 11px;
+      border-radius: var(--radius-md);
+      background: #f6f8fa;
+      border: 1px solid var(--border-subtle);
+      margin-top: 8px;
+    }
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      color: #1f2328;
+    }
+    .card p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pill.good { border-color: #2da44e; color: #1a7f37; background: #dafbe1; }
+
+    .list {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 18px;
+      margin: 6px 0;
+    }
+    .list li { margin-bottom: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+    th, td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    td {
+      color: #1f2328;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(odd) td {
+      background: #f6f8fa;
+    }
+
+    .svg-wrapper {
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .svg-wrapper svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .step-card {
+      padding: 8px 9px 9px;
+      border-radius: var(--radius-md);
+      background: #f6f8fa;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+    .step-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 1px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .step-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #1f2328;
+    }
+    .step-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .cta {
+      margin-top: 8px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #ddf4ff;
+      border: 1px solid #9ecbff;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cta-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1f2328;
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .cta-pill {
+      font-size: 0.8rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #9ecbff;
+      color: #0969da;
+      cursor: default;
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          RC DRIFT CONTROL REBOOT
+        </div>
+        <h1>Drive Your RC Drift Car with Xbox / PlayStation</h1>
+        <p class="subtitle">
+          We’re building a compact “bridge box” that lets an RC drift car be driven with a modern gamepad.
+          Keep the car stock, plug in our Pi + Arduino + radio module, and it feels like a racing game—except it’s on real asphalt.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">Gamepad → Pi → Arduino → Radio → Car</span>
+          <span class="tag">Open, hackable hardware</span>
+          <span class="tag">For hobbyists &amp; pros alike</span>
+        </div>
+        <div class="pill-callout">
+          <span class="pill-dot"></span>
+          <span>
+            One clear design: Raspberry Pi + Arduino + 2.4&nbsp;GHz radio. Easy to build, easy to share, easy to improve together.
+          </span>
+        </div>
+
+        <div class="hero-gallery">
+          <!-- Stylized "photo strip" of people, controllers, and cars -->
+          <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hg1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#f6f8fa"/>
+                <stop offset="1" stop-color="#ffffff"/>
+              </linearGradient>
+              <linearGradient id="hg2" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#0969da"/>
+                <stop offset="1" stop-color="#218bff"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="520" height="150" fill="url(#hg1)"/>
+            <!-- "Photo" 1: friends with controllers -->
+            <rect x="12" y="16" width="150" height="118" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.1"/>
+            <circle cx="52" cy="70" r="22" fill="#eaeef2"/>
+            <circle cx="52" cy="62" r="10" fill="#d0d7de"/>
+            <rect x="36" y="80" width="32" height="10" rx="4" fill="url(#hg2)"/>
+            <circle cx="105" cy="80" r="22" fill="#eaeef2"/>
+            <circle cx="105" cy="72" r="10" fill="#d0d7de"/>
+            <rect x="89" y="90" width="32" height="10" rx="4" fill="url(#hg2)"/>
+            <text x="87" y="130" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+              Friends sharing one drift track
+            </text>
+
+            <!-- "Photo" 2: close-up controller -->
+            <rect x="184" y="16" width="150" height="118" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.1"/>
+            <rect x="204" y="45" width="110" height="60" rx="26" fill="url(#hg2)"/>
+            <circle cx="228" cy="75" r="10" fill="#ffffff"/>
+            <circle cx="256" cy="75" r="10" fill="#ffffff"/>
+            <circle cx="246" cy="65" r="3" fill="#0969da"/>
+            <circle cx="266" cy="85" r="3" fill="#0969da"/>
+            <circle cx="214" cy="85" r="3" fill="#0969da"/>
+            <circle cx="292" cy="60" r="6" fill="#ffffff"/>
+            <circle cx="292" cy="60" r="3" fill="#2da44e"/>
+            <text x="259" y="130" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+              Your existing Xbox / PlayStation controller
+            </text>
+
+            <!-- "Photo" 3: drift cars -->
+            <rect x="356" y="16" width="150" height="118" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.1"/>
+            <rect x="370" y="70" width="120" height="25" rx="9" fill="#f6f8fa" stroke="#8c959f" stroke-width="1"/>
+            <circle cx="385" cy="100" r="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.1"/>
+            <circle cx="455" cy="100" r="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.1"/>
+            <polygon points="372,70 386,56 434,56 444,70" fill="#eaeef2" stroke="#8c959f" stroke-width="1"/>
+            <circle cx="408" cy="76" r="3" fill="#0969da"/>
+            <circle cx="430" cy="76" r="3" fill="#0969da"/>
+            <path d="M380 115 Q400 125 440 120" stroke="#2da44e" stroke-width="1.3" fill="none"/>
+            <text x="431" y="130" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+              Sideways, with real smoke &amp; noise
+            </text>
+          </svg>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <h2>
+          Budget Snapshot
+          <span>per car (no controller)</span>
+        </h2>
+        <ul>
+          <li><span>Pi + Arduino + radio</span><strong>≈ $41</strong></li>
+          <li><span>Power, wires, case</span><strong>≈ $20–35</strong></li>
+        </ul>
+        <div class="note">
+          Total electronics per drift car module: <strong>≈ $60–75</strong>.<br/>
+          Just add the RC car you already own and the gamepad you already like.
+        </div>
+      </aside>
+    </header>
+
+    <section id="visual-overview">
+      <h2>1. What We’re Building (In Pictures)</h2>
+      <p>
+        The project focuses on a single, well-defined design: a Pi + Arduino “bridge box” that makes an RC drift car
+        feel like a console racing game. No branching options—just one clear reference build that hobbyists and pros
+        can both trust and extend.
+      </p>
+
+      <div class="svg-wrapper">
+        <!-- Cartoon-style system overview -->
+        <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#f6f8fa" />
+              <stop offset="1" stop-color="#ffffff" />
+            </linearGradient>
+            <linearGradient id="controllerGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#0969da"/>
+              <stop offset="1" stop-color="#218bff"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="520" height="220" rx="16" fill="url(#bgGrad)" />
+          <rect x="10" y="10" width="500" height="200" rx="12" fill="none" stroke="#d0d7de" stroke-width="1.1"/>
+
+          <!-- Controller icon -->
+          <rect x="30" y="65" width="110" height="70" rx="24" fill="url(#controllerGrad)" />
+          <circle cx="60" cy="95" r="10" fill="#ffffff"/>
+          <circle cx="90" cy="95" r="10" fill="#ffffff"/>
+          <circle cx="82" cy="88" r="3" fill="#0969da"/>
+          <circle cx="98" cy="102" r="3" fill="#0969da"/>
+          <circle cx="65" cy="88" r="3" fill="#0969da"/>
+          <circle cx="51" cy="102" r="3" fill="#0969da"/>
+          <circle cx="120" cy="80" r="6" fill="#ffffff"/>
+          <circle cx="120" cy="80" r="3" fill="#2da44e"/>
+          <text x="85" y="135" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            Xbox / PS
+          </text>
+
+          <!-- Box (Pi + Arduino) -->
+          <rect x="190" y="60" width="140" height="80" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.1"/>
+          <rect x="198" y="68" width="124" height="28" rx="9" fill="#f6f8fa"/>
+          <text x="260" y="86" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            Smart bridge box
+          </text>
+          <text x="260" y="108" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            Raspberry Pi + Arduino + RF
+          </text>
+
+          <!-- RC Car -->
+          <rect x="370" y="95" width="110" height="35" rx="9" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.1"/>
+          <circle cx="385" cy="132" r="10" fill="#ffffff" stroke="#8c959f" stroke-width="1.3"/>
+          <circle cx="465" cy="132" r="10" fill="#ffffff" stroke="#8c959f" stroke-width="1.3"/>
+          <polygon points="380,95 395,80 445,80 455,95" fill="#eaeef2" stroke="#8c959f" stroke-width="1.1"/>
+          <circle cx="415" cy="100" r="4" fill="#0969da"/>
+          <circle cx="440" cy="100" r="4" fill="#0969da"/>
+          <path d="M380 140 Q410 150 450 142" stroke="#2da44e" stroke-width="1.4" fill="none"/>
+          <text x="425" y="162" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            RC drift car
+          </text>
+
+          <!-- Arrows -->
+          <line x1="140" y1="100" x2="190" y2="100" stroke="#0969da" stroke-width="1.8"/>
+          <polygon points="190,100 184,96 184,104" fill="#0969da"/>
+          <text x="165" y="90" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            Bluetooth / USB
+          </text>
+
+          <line x1="330" y1="100" x2="370" y2="100" stroke="#2da44e" stroke-width="1.8"/>
+          <polygon points="370,100 364,96 364,104" fill="#2da44e"/>
+          <text x="350" y="90" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            2.4 GHz RF
+          </text>
+
+          <!-- Labels bottom -->
+          <text x="85" y="185" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            You
+          </text>
+          <text x="260" y="185" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            Brain &amp; translator
+          </text>
+          <text x="425" y="185" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            Car stays stock
+          </text>
+        </svg>
+        <div class="svg-caption">
+          High-level view: controller → smart bridge box (Pi + Arduino + RF) → existing RC car receiver.
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>2. How the Pi + Arduino Box Works</h2>
+      <div class="card">
+        <span class="pill good">Single, recommended architecture</span>
+        <h3>Pi + Arduino: each side does what it’s best at</h3>
+        <ul class="list">
+          <li><strong>Raspberry Pi</strong> pairs with the Xbox / PlayStation controller and reads sticks and buttons using standard Linux gamepad APIs.</li>
+          <li><strong>Arduino</strong> runs the tight, microsecond-level code that drives the 2.4&nbsp;GHz radio module.</li>
+          <li>The RC car and its receiver stay untouched. If you unplug the box, the car behaves as before.</li>
+        </ul>
+      </div>
+
+      <div class="svg-wrapper">
+        <!-- Architecture data-flow style -->
+        <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="260" rx="16" fill="#ffffff"/>
+          <rect x="14" y="14" width="492" height="232" rx="12"
+                fill="none" stroke="#d0d7de" stroke-width="1.1"/>
+
+          <!-- Step 1: Input -->
+          <rect x="40" y="40" width="150" height="50" rx="10"
+                fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+          <text x="115" y="65" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            Controller input
+          </text>
+          <text x="115" y="80" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            Sticks, triggers, buttons
+          </text>
+
+          <!-- Step 2: Pi -->
+          <rect x="40" y="115" width="150" height="60" rx="10"
+                fill="#f6f8fa" stroke="#0969da" stroke-width="1.1"/>
+          <text x="115" y="140" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            Raspberry Pi
+          </text>
+          <text x="115" y="155" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            Maps input &amp; sends serial
+          </text>
+
+          <!-- Step 3: Arduino -->
+          <rect x="200" y="115" width="150" height="60" rx="10"
+                fill="#f6f8fa" stroke="#2da44e" stroke-width="1.1"/>
+          <text x="275" y="140" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            Arduino
+          </text>
+          <text x="275" y="155" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            RF packet generator
+          </text>
+
+          <!-- Step 4: Radio -->
+          <rect x="360" y="115" width="120" height="60" rx="10"
+                fill="#f6f8fa" stroke="#0969da" stroke-width="1.1"/>
+          <text x="420" y="140" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            RF module
+          </text>
+          <text x="420" y="155" text-anchor="middle" fill="#57606a" font-size="9" font-family="system-ui">
+            2.4 GHz packets
+          </text>
+
+          <!-- Step 5: Car -->
+          <rect x="360" y="190" width="120" height="50" rx="10"
+                fill="#f6f8fa" stroke="#8c959f" stroke-width="1.1"/>
+          <text x="420" y="215" text-anchor="middle" fill="#24292f" font-size="11" font-family="system-ui">
+            Car receiver
+          </text>
+
+          <!-- Vertical arrow 1 -->
+          <line x1="115" y1="90" x2="115" y2="115" stroke="#0969da" stroke-width="1.3"/>
+          <polygon points="115,115 111,109 119,109" fill="#0969da"/>
+          <text x="115" y="104" text-anchor="middle" fill="#57606a" font-size="8" font-family="system-ui">
+            OS gamepad APIs
+          </text>
+
+          <!-- Horizontal arrows -->
+          <line x1="190" y1="145" x2="200" y2="145" stroke="#0969da" stroke-width="1.3"/>
+          <polygon points="200,145 194,141 194,149" fill="#0969da"/>
+          <text x="210" y="135" text-anchor="start" fill="#57606a" font-size="8" font-family="system-ui">
+            USB serial (steer, throttle)
+          </text>
+
+          <line x1="350" y1="145" x2="360" y2="145" stroke="#2da44e" stroke-width="1.3"/>
+          <polygon points="360,145 354,141 354,149" fill="#2da44e"/>
+          <text x="350" y="135" text-anchor="end" fill="#57606a" font-size="8" font-family="system-ui">
+            SPI / GPIO timing
+          </text>
+
+          <!-- Vertical arrow 2 -->
+          <line x1="420" y1="175" x2="420" y2="190" stroke="#0969da" stroke-width="1.3"/>
+          <polygon points="420,190 416,184 424,184" fill="#0969da"/>
+          <text x="420" y="180" text-anchor="middle" fill="#57606a" font-size="8" font-family="system-ui">
+            RF link
+          </text>
+        </svg>
+        <div class="svg-caption">
+          Clean division of responsibility: Pi handles inputs &amp; logic; Arduino handles real-time RF.
+        </div>
+      </div>
+    </section>
+
+    <section id="parts">
+      <h2>3. Parts &amp; Cost (Single Clear Package)</h2>
+      <p>
+        One design, one bill of materials. This is the “standard kit” for each car, suitable for repeatable builds,
+        documentation, and sharing in a GitHub-style project.
+      </p>
+
+      <div class="card">
+        <h3>Core electronics per car</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Role</th>
+              <th>Est. Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Raspberry Pi Zero 2 W</td>
+              <td>Gamepad, logic, OS</td>
+              <td>$15–25</td>
+            </tr>
+            <tr>
+              <td>Arduino Nano or Pro Micro</td>
+              <td>Real-time RF engine</td>
+              <td>$3–10</td>
+            </tr>
+            <tr>
+              <td>nRF24L01 / CC1101 / CC2500</td>
+              <td>2.4&nbsp;GHz link to car</td>
+              <td>$3–10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Support parts per car</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Use</th>
+              <th>Est. Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>USB power bank</td>
+              <td>5&nbsp;V power source</td>
+              <td>$10–20</td>
+            </tr>
+            <tr>
+              <td>USB cable(s)</td>
+              <td>Pi ↔ Arduino, charging</td>
+              <td>$3–6</td>
+            </tr>
+            <tr>
+              <td>Jumper wires</td>
+              <td>Arduino ↔ radio, power</td>
+              <td>$2–3</td>
+            </tr>
+            <tr>
+              <td>Small enclosure</td>
+              <td>Housing for the module</td>
+              <td>$3–10</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="footnote">
+          Electronics subtotal per car: ≈ <strong>$60–75</strong>. RC cars and controllers are assumed to be existing gear.
+        </p>
+      </div>
+    </section>
+
+    <section id="multicar">
+      <h2>4. Drift with Friends: Multi-Car Setup</h2>
+      <p>
+        The recommended scaling model is simple: one module per car. That keeps the wiring and RF behavior straightforward
+        and mirrors how a GitHub project might encourage “one device = one cloned design”.
+      </p>
+
+      <div class="svg-wrapper">
+        <!-- Multi-car visual -->
+        <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="220" rx="16" fill="#ffffff"/>
+          <rect x="14" y="14" width="492" height="192" rx="12"
+                fill="none" stroke="#d0d7de" stroke-width="1.1"/>
+
+          <!-- Controllers -->
+          <rect x="30" y="40" width="110" height="40" rx="10"
+                fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+          <text x="85" y="64" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Controller A
+          </text>
+          <rect x="30" y="110" width="110" height="40" rx="10"
+                fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+          <text x="85" y="134" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Controller B
+          </text>
+          <rect x="30" y="180" width="110" height="40" rx="10"
+                fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+          <text x="85" y="204" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Controller C
+          </text>
+
+          <!-- Modules -->
+          <rect x="180" y="40" width="120" height="40" rx="10"
+                fill="#f6f8fa" stroke="#2da44e" stroke-width="1.1"/>
+          <text x="240" y="63" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Module A
+          </text>
+          <rect x="180" y="110" width="120" height="40" rx="10"
+                fill="#f6f8fa" stroke="#2da44e" stroke-width="1.1"/>
+          <text x="240" y="133" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Module B
+          </text>
+          <rect x="180" y="180" width="120" height="40" rx="10"
+                fill="#f6f8fa" stroke="#2da44e" stroke-width="1.1"/>
+          <text x="240" y="203" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Module C
+          </text>
+
+          <!-- Cars -->
+          <rect x="340" y="40" width="120" height="40" rx="10"
+                fill="#f6f8fa" stroke="#8c959f" stroke-width="1.1"/>
+          <text x="400" y="63" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Car A
+          </text>
+          <rect x="340" y="110" width="120" height="40" rx="10"
+                fill="#f6f8fa" stroke="#8c959f" stroke-width="1.1"/>
+          <text x="400" y="133" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Car B
+          </text>
+          <rect x="340" y="180" width="120" height="40" rx="10"
+                fill="#f6f8fa" stroke="#8c959f" stroke-width="1.1"/>
+          <text x="400" y="203" text-anchor="middle" fill="#24292f" font-size="10" font-family="system-ui">
+            Car C
+          </text>
+
+          <!-- Arrows -->
+          <g stroke="#0969da" stroke-width="1.3">
+            <line x1="140" y1="60" x2="180" y2="60"/>
+            <polygon points="180,60 174,56 174,64" fill="#0969da"/>
+            <line x1="140" y1="130" x2="180" y2="130"/>
+            <polygon points="180,130 174,126 174,134" fill="#0969da"/>
+            <line x1="140" y1="200" x2="180" y2="200"/>
+            <polygon points="180,200 174,196 174,204" fill="#0969da"/>
+          </g>
+
+          <g stroke="#2da44e" stroke-width="1.3">
+            <line x1="300" y1="60" x2="340" y2="60"/>
+            <polygon points="340,60 334,56 334,64" fill="#2da44e"/>
+            <line x1="300" y1="130" x2="340" y2="130"/>
+            <polygon points="340,130 334,126 334,134" fill="#2da44e"/>
+            <line x1="300" y1="200" x2="340" y2="200"/>
+            <polygon points="340,200 334,196 334,204" fill="#2da44e"/>
+          </g>
+        </svg>
+        <div class="svg-caption">
+          One car, one module. Scaling is linear and easy to reason about at build time and at the track.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cost for drift sessions with friends</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Setup</th>
+              <th>Modules</th>
+              <th>Approx electronics cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>You + one friend</td>
+              <td>2 modules</td>
+              <td>$120–150 total</td>
+            </tr>
+            <tr>
+              <td>Three-car train</td>
+              <td>3 modules</td>
+              <td>$180–225 total</td>
+            </tr>
+            <tr>
+              <td>Four-car party</td>
+              <td>4 modules</td>
+              <td>$240–300 total</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="footnote">
+          These numbers cover only the bridge boxes. The assumption is: cars + controllers are already in your world.
+        </p>
+      </div>
+    </section>
+
+    <section id="steps">
+      <h2>5. Build Roadmap</h2>
+      <p>
+        This is the high-level journey from idea to smooth, controllable drift. It reads like a simple contributor
+        roadmap for a hardware/software GitHub project.
+      </p>
+
+      <div class="svg-wrapper">
+        <!-- Vertical roadmap flowchart -->
+        <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="520" height="320" rx="16" fill="#ffffff"/>
+          <rect x="14" y="14" width="492" height="292" rx="12"
+                fill="none" stroke="#d0d7de" stroke-width="1.1"/>
+
+          <!-- Steps as nodes -->
+          <g font-family="system-ui" font-size="10">
+            <!-- 1 -->
+            <rect x="60" y="40" width="400" height="40" rx="10"
+                  fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+            <text x="80" y="62" fill="#0969da">1.</text>
+            <text x="100" y="57" fill="#24292f">Inspect RF</text>
+            <text x="100" y="70" fill="#57606a">Identify radio chip / frequency and plan RF strategy.</text>
+
+            <!-- 2 -->
+            <rect x="60" y="100" width="400" height="40" rx="10"
+                  fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+            <text x="80" y="122" fill="#0969da">2.</text>
+            <text x="100" y="117" fill="#24292f">Assemble module</text>
+            <text x="100" y="130" fill="#57606a">Pi + Arduino + radio in a small, powered enclosure.</text>
+
+            <!-- 3 -->
+            <rect x="60" y="160" width="400" height="40" rx="10"
+                  fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+            <text x="80" y="182" fill="#0969da">3.</text>
+            <text x="100" y="177" fill="#24292f">Read controller</text>
+            <text x="100" y="190" fill="#57606a">Get clean axis / button values on the Pi.</text>
+
+            <!-- 4 -->
+            <rect x="60" y="220" width="400" height="40" rx="10"
+                  fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+            <text x="80" y="242" fill="#0969da">4.</text>
+            <text x="100" y="237" fill="#24292f">Teach RF language</text>
+            <text x="100" y="250" fill="#57606a">Arduino generates packets that match the original radio.</text>
+
+            <!-- 5 -->
+            <rect x="60" y="280" width="400" height="40" rx="10"
+                  fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.1"/>
+            <text x="80" y="302" fill="#0969da">5.</text>
+            <text x="100" y="297" fill="#24292f">Tune drift feel</text>
+            <text x="100" y="310" fill="#57606a">Adjust curves, dead zones, and rates.</text>
+          </g>
+
+          <!-- Connecting arrows -->
+          <g stroke="#0969da" stroke-width="1.2">
+            <line x1="260" y1="80" x2="260" y2="100"/>
+            <polygon points="260,100 256,94 264,94" fill="#0969da"/>
+            <line x1="260" y1="140" x2="260" y2="160"/>
+            <polygon points="260,160 256,154 264,154" fill="#0969da"/>
+            <line x1="260" y1="200" x2="260" y2="220"/>
+            <polygon points="260,220 256,214 264,214" fill="#0969da"/>
+            <line x1="260" y1="260" x2="260" y2="280"/>
+            <polygon points="260,280 256,274 264,274" fill="#0969da"/>
+          </g>
+        </svg>
+        <div class="svg-caption">
+          From RF discovery to tuned drift feel, in five contributor-friendly phases.
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-label">Phase 1</div>
+          <div class="step-title">Inspect the radio</div>
+          <div class="step-body">
+            Open the car’s receiver or transmitter, identify the radio chip and frequency. Decide whether to replicate
+            the existing RF exactly or swap to a known module like nRF24L01 with your own receiver.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-label">Phase 2</div>
+          <div class="step-title">Assemble the module</div>
+          <div class="step-body">
+            Mount Pi, Arduino, and radio on a small PCB or within an enclosure. Wire SPI, power, and USB.
+            Confirm the Pi sees the Arduino as a serial device.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-label">Phase 3</div>
+          <div class="step-title">Read the controller</div>
+          <div class="step-body">
+            Pair an Xbox / PlayStation controller with the Pi via Bluetooth or USB. Use a short Python script to print
+            axis and button values and normalize them to steering, throttle, and any extra controls.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-label">Phase 4</div>
+          <div class="step-title">Teach Arduino the RF language</div>
+          <div class="step-body">
+            Define a small serial protocol between Pi and Arduino. On the Arduino side, generate RF packets that match
+            the original transmitter’s timing and structure, then refine for reliability.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-label">Phase 5</div>
+          <div class="step-title">Drift &amp; refine</div>
+          <div class="step-body">
+            Run the full chain—controller → Pi → Arduino → radio → car—and then refine your tuning curves until the car
+            feels intuitive for both casual play and more serious drift lines.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="join">
+      <h2>6. Join the Project</h2>
+      <p>
+        This is intended to behave like a GitHub-friendly hardware project: one clear reference design, simple parts,
+        reproducible builds, and lots of room for contributions—from enclosure CAD to better tuning curves.
+      </p>
+
+      <div class="card">
+        <h3>Who this is for</h3>
+        <ul class="list">
+          <li>RC drift fans who want a modern, precise controller instead of a toy-grade radio.</li>
+          <li>Hobbyists and engineers who enjoy Pi + Arduino projects and value clean, documented builds.</li>
+          <li>Friends, families, and clubs who want multiple cars on the same track using the gear they already own.</li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <div class="cta-title">How to get involved</div>
+        <p>
+          Share this page, build one module for your own car, and then help improve the design—better enclosures,
+          more robust RF options, and starter kits that others can replicate with confidence.
+        </p>
+        <div class="cta-actions">
+          <span class="cta-pill">Start with one car + one module</span>
+          <span class="cta-pill">Document your build (photos, notes, code)</span>
+          <span class="cta-pill">Propose improvements (issues / pull requests)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <h2>7. One-Sentence Pitch</h2>
+      <p>
+        Keep the RC drift car stock, add a single Pi + Arduino + radio box, and your favorite Xbox / PlayStation
+        controller becomes a serious, shareable drift remote—backed by a design that hobbyists and professionals
+        can co-own and refine.
+      </p>
+    </section>
+  </div>
+</body>
+</html>
